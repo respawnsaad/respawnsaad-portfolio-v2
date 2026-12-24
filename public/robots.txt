@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://respawnsaad.github.io/respawnsaad-portfolio/sitemap.xml
