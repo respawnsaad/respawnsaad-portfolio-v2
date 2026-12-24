@@ -230,8 +230,8 @@ function Hero() {
             <div className="hero-rise relative aspect-[1536/1743] w-[min(74vw,16.5rem)] md:w-[19rem]">
               {/* violet glow + animated ring aligned to the circle in the portrait;
                   the head pops out above the circle, shoulders fade into it */}
-              <div aria-hidden className="portrait-glow pointer-events-none absolute left-0 top-[11.4%] aspect-square w-full rounded-full" />
-              <div aria-hidden className="portrait-ring-circle pointer-events-none absolute left-0 top-[11.4%] z-20 aspect-square w-full rounded-full" />
+              <div aria-hidden className="portrait-glow pointer-events-none absolute left-0 top-[11.4%] z-0 aspect-square w-full rounded-full" />
+              <div aria-hidden className="portrait-ring-circle pointer-events-none absolute left-0 top-[11.4%] z-0 aspect-square w-full scale-[1.045] rounded-full" />
               <img
                 src={`${BASE}saad-portrait-720.webp`}
                 srcSet={`${BASE}saad-portrait-480.webp 480w, ${BASE}saad-portrait-720.webp 720w, ${BASE}saad-portrait-900.webp 900w`}

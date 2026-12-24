@@ -65,8 +65,7 @@ details.faq .faq-inner { overflow: hidden; }
    sit exactly on the circle baked into the image. */
 .hero-portrait{filter:drop-shadow(0 18px 36px rgba(0,0,0,.6));}
 .portrait-glow{
-  background:radial-gradient(circle at 50% 42%,rgba(139,92,246,.42),rgba(139,92,246,.16) 55%,rgba(10,10,10,0) 78%);
-  animation:ring-glow 5s ease-in-out infinite;
+  background:radial-gradient(circle at 50% 55%,rgba(139,92,246,.20),rgba(139,92,246,.07) 58%,rgba(10,10,10,0) 80%);
 }
 .portrait-ring-circle::before{
   content:"";position:absolute;inset:-3px;border-radius:9999px;padding:3px;
