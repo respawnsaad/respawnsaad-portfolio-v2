@@ -31,7 +31,7 @@ export const PROJECTS: Project[] = [
     d: 'The page you are reading: React 19, Vite, TypeScript and Tailwind v4, with a Figma-style simulated-cursor hero, outline typography and scroll reveals.',
     points: ['Simulated-cursor hero layer', 'Reduced-motion safe', 'Responsive, keyboard friendly'],
     href: 'https://respawnsaad.github.io/respawnsaad-portfolio-v2/', cta: 'Current live portfolio',
-    img: 'projects/portfolio.svg', imgAlt: 'Illustrative mockup of this portfolio hero with simulated cursors',
+    img: 'projects/portfolio.jpg', imgAlt: 'Current portfolio hero: colour circle portrait with head pop-out, animated PORTFOLIO type and simulated cursors',
   },
 ]
 

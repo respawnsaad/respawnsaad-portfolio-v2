@@ -227,18 +227,20 @@ function Hero() {
                 <span key={pos} className={`absolute ${pos} h-3 w-3 rounded-[3px] border-2 border-violet bg-ink`} />
               ))}
             </div>
-            <div className="portrait-ring hero-rise relative aspect-square w-[min(62vw,15rem)] md:w-[17rem]">
-              <div className="portrait-circle absolute inset-0 overflow-hidden rounded-full">
-                <img
-                  src={`${BASE}saad-portrait-720.webp`}
-                  srcSet={`${BASE}saad-portrait-480.webp 480w, ${BASE}saad-portrait-720.webp 720w, ${BASE}saad-portrait-900.webp 900w`}
-                  sizes="(min-width: 768px) 17rem, 62vw"
-                  width={900} height={1125}
-                  alt="Muhammad Saad Ranjha, black and white portrait"
-                  fetchPriority="high"
-                  className="hero-portrait absolute left-1/2 top-[4%] w-[86%] -translate-x-1/2 object-contain"
-                />
-              </div>
+            <div className="hero-rise relative aspect-[1536/1743] w-[min(74vw,16.5rem)] md:w-[19rem]">
+              {/* violet glow + animated ring aligned to the circle in the portrait;
+                  the head pops out above the circle, shoulders fade into it */}
+              <div aria-hidden className="portrait-glow pointer-events-none absolute left-0 top-[11.4%] aspect-square w-full rounded-full" />
+              <div aria-hidden className="portrait-ring-circle pointer-events-none absolute left-0 top-[11.4%] z-20 aspect-square w-full rounded-full" />
+              <img
+                src={`${BASE}saad-portrait-720.webp`}
+                srcSet={`${BASE}saad-portrait-480.webp 480w, ${BASE}saad-portrait-720.webp 720w, ${BASE}saad-portrait-900.webp 900w`}
+                sizes="(min-width: 768px) 19rem, 74vw"
+                width={1536} height={1743}
+                alt="Muhammad Saad Ranjha, colour portrait blended into a circle"
+                fetchPriority="high"
+                className="hero-portrait absolute inset-0 z-10 h-full w-full object-contain"
+              />
             </div>
           </div>
 

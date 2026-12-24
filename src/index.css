@@ -60,15 +60,15 @@ details.faq .faq-inner { overflow: hidden; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
-/* Portrait: true transparent cutout inside a soft circular blend.
-   No rectangular background, shoulders fade into the circle bottom. */
+/* Portrait: colour cutout, white background removed, head pops out above
+   the circle, shoulders fade into the circle bottom. Glow + animated ring
+   sit exactly on the circle baked into the image. */
 .hero-portrait{filter:drop-shadow(0 18px 36px rgba(0,0,0,.6));}
-.portrait-circle{
-  background:radial-gradient(circle at 50% 34%,rgba(139,92,246,.34),rgba(139,92,246,.10) 52%,rgba(10,10,10,0) 78%);
-  -webkit-mask-image:radial-gradient(circle,black 82%,transparent 99%);
-  mask-image:radial-gradient(circle,black 82%,transparent 99%);
+.portrait-glow{
+  background:radial-gradient(circle at 50% 42%,rgba(139,92,246,.42),rgba(139,92,246,.16) 55%,rgba(10,10,10,0) 78%);
+  animation:ring-glow 5s ease-in-out infinite;
 }
-.portrait-ring::before{
+.portrait-ring-circle::before{
   content:"";position:absolute;inset:-3px;border-radius:9999px;padding:3px;
   background:conic-gradient(from var(--ring-angle,0deg),transparent 0 62%,#c8ff3d 78%,#8b5cf6 90%,transparent 100%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
@@ -77,7 +77,6 @@ details.faq .faq-inner { overflow: hidden; }
 }
 @property --ring-angle{syntax:"<angle>";initial-value:0deg;inherits:false;}
 @keyframes ring-spin{to{--ring-angle:360deg;}}
-.portrait-ring{animation:ring-glow 5s ease-in-out infinite;}
 @keyframes ring-glow{0%,100%{filter:drop-shadow(0 0 18px rgba(139,92,246,.30));}50%{filter:drop-shadow(0 0 34px rgba(200,255,61,.22));}}
 
 /* PORTFOLIO typing loop behind portrait: dark black fill, light outline,
@@ -96,5 +95,5 @@ details.faq .faq-inner { overflow: hidden; }
 @keyframes caret-blink{0%,55%{opacity:1;}56%,100%{opacity:0;}}
 @media (prefers-reduced-motion: reduce){
   .type-letter{opacity:1;transform:none;animation:none;}
-  .type-caret,.portrait-ring,.portrait-ring::before{animation:none;}
+  .type-caret,.portrait-glow,.portrait-ring-circle::before{animation:none;}
 }
