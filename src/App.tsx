@@ -39,6 +39,7 @@ function CursorLayer() {
     const ro = new ResizeObserver(() => { W = stage.clientWidth; H = stage.clientHeight })
     ro.observe(stage)
     const start = performance.now()
+    const pos = CURSORS.map(c=>[c.path[0][0]/100*W,c.path[0][1]/100*H])
     const tick = (t: number) => {
       raf = requestAnimationFrame(tick)
       if (!visible || document.hidden) return // full rAF rate (60fps+)
@@ -55,7 +56,7 @@ function CursorLayer() {
         const [x2, y2] = c.path[(idx + 1) % c.path.length]
         const x = ((x1 + (x2 - x1) * eased) / 100) * W
         const y = ((y1 + (y2 - y1) * eased) / 100) * H + Math.sin(s * 1.4 + i * 1.7) * 3 // gentle float
-        el.style.transform = `translate3d(${x}px,${y}px,0)`
+        pos[i][0]+=(x-pos[i][0])*0.08; pos[i][1]+=(y-pos[i][1])*0.08; el.style.transform = `translate3d(${pos[i][0]}px,${pos[i][1]}px,0)`
       })
     }
     raf = requestAnimationFrame(tick)
@@ -226,11 +227,11 @@ function Hero() {
             <img
               src={`${BASE}saad-portrait-720.webp`}
               srcSet={`${BASE}saad-portrait-480.webp 480w, ${BASE}saad-portrait-720.webp 720w, ${BASE}saad-portrait-900.webp 900w`}
-              sizes="(min-width: 768px) 19rem, 62vw"
-              width={900} height={1200}
+              sizes="(min-width: 768px) 16rem, 58vw"
+              width={900} height={976}
               alt="Muhammad Saad Ranjha, black and white portrait"
               fetchPriority="high"
-              className="hero-rise relative w-[min(62vw,16rem)] object-contain md:w-[19rem]"
+              className="hero-portrait hero-rise relative w-[min(58vw,14rem)] object-contain md:w-[16rem]"
             />
           </div>
 

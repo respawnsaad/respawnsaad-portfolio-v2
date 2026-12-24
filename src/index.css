@@ -59,3 +59,6 @@ details.faq .faq-inner { overflow: hidden; }
   .reveal-init { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Portrait: rim separation from near-black bg + soft floor shadow */
+.hero-portrait{filter:drop-shadow(0 24px 48px rgba(0,0,0,.65)) drop-shadow(0 0 42px rgba(139,92,246,.28));}
