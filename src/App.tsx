@@ -205,7 +205,7 @@ function Hero() {
           </div>
 
           {/* presence stack — honestly labelled simulated */}
-          <div aria-hidden className="absolute right-1 top-4 z-40 hidden items-center sm:flex">
+          <div aria-hidden className="absolute right-1 top-4 z-40 flex items-center">
             {CURSORS.map((c) => (
               <span key={c.name} title={c.name}
                 className="-ml-2 grid h-8 w-8 place-items-center rounded-full font-mono text-[11px] font-bold text-black ring-2 ring-ink"
@@ -312,7 +312,7 @@ function About() {
   return (
     <section id="about" className={sectionCls}>
       <Heading eyebrow="About" title="Built PCs since childhood. Ships apps with AI now."
-        sub="Electronics, PC setups, games and AI are not a phase for me — they are the through-line. I spent four years on the reception and computer-operator desk at CMH Rawalpindi, running patient systems for 120–150 people a day, and I build complete Android apps with modern AI tools." />
+        sub="Electronics, PC setups, games and AI are not a phase for me — they are the through-line. I spent four years on the reception and computer-operator desk at CMH Rawalpindi, attending 500–1,000 patients and visitors a day including enquiries, with 150–200 verified patients processed daily for doctor-visit approval, and I build complete Android apps with modern AI tools." />
       <div className="grid gap-5 md:grid-cols-3">
         {[
           { icon: Smartphone, t: 'Apps, end to end', d: 'Complete Android APKs built with Google Stitch, Antigravity, Flow, Android Studio and careful Claude prompt writing — designed, built, debugged and listed.' },
@@ -449,7 +449,7 @@ function Process() {
 function Proof() {
   const items = [
     { icon: SearchCheck, t: 'Checkable, not claimed', d: 'ChargeGuard is listed publicly on Codester. The 54 skills live on GitHub with an honest audit. Open them before you ever message me.' },
-    { icon: Briefcase, t: 'Four years, real desk', d: 'CMH Rawalpindi reception and computer-operator work: hospital systems, appointments and 120–150 patients a day, handled calmly.' },
+    { icon: Briefcase, t: 'Four years, real desk', d: 'CMH Rawalpindi reception and computer-operator work: hospital systems and appointments: 500–1,000 patients and visitors attended daily including enquiries, 150–200 verified doctor-visit approvals a day, handled calmly.' },
     { icon: Palette, t: 'Design with restraint', d: 'This page is the sample: dark editorial type, one accent colour doing the talking, motion that respects reduced-motion settings.' },
   ]
   return (

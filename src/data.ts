@@ -22,7 +22,7 @@ export const PROJECTS: Project[] = [
   {
     icon: Blocks, tag: 'Open source — GitHub', title: '54 AI Agent Skills',
     d: 'An open-source pack of 54 agent skills under the respawnsaad account — researched, written, audited honestly and maintained in public.',
-    points: ['54 skills, MIT licensed', 'Honest audit grades, no premium claims', 'External contributions merged'],
+    points: ['54 skills, MIT licensed', 'Honest audit grades, no premium claims', '4 PRs merged in external repos'],
     href: 'https://github.com/respawnsaad/respawnsaad-skills', cta: 'Open on GitHub',
     img: 'projects/skills.svg', imgAlt: 'Illustrative mockup of the respawnsaad-skills GitHub repository',
   },
