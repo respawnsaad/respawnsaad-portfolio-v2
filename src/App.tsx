@@ -197,8 +197,11 @@ function Hero() {
       <div aria-hidden className="pointer-events-none absolute -right-32 top-64 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,rgba(200,255,61,0.10),transparent)]" />
       <div className="relative mx-auto flex max-w-7xl flex-col px-5 md:px-8">
         <div className="relative flex flex-col items-center justify-end pt-6 md:pt-8">
-          <div aria-hidden className="outline-type pointer-events-none absolute left-1/2 top-8 z-0 -translate-x-1/2 select-none whitespace-nowrap font-display text-[11.5vw] font-bold leading-none tracking-tight xl:text-[10rem]">
-            PORTFOLIO
+          <div aria-hidden className="outline-type pointer-events-none absolute left-1/2 top-10 z-0 flex -translate-x-1/2 select-none whitespace-nowrap font-display text-[16.5vw] font-bold leading-none tracking-tight md:top-14 md:text-[12.5vw] xl:text-[11rem]">
+            {'PORTFOLIO'.split('').map((ch, i) => (
+              <span key={i} className="type-letter" style={{ animationDelay: `${i * 0.22 - 3}s` }}>{ch}</span>
+            ))}
+            <span className="type-caret" />
           </div>
 
           {/* presence stack — honestly labelled simulated */}
@@ -224,15 +227,19 @@ function Hero() {
                 <span key={pos} className={`absolute ${pos} h-3 w-3 rounded-[3px] border-2 border-violet bg-ink`} />
               ))}
             </div>
-            <img
-              src={`${BASE}saad-portrait-720.webp`}
-              srcSet={`${BASE}saad-portrait-480.webp 480w, ${BASE}saad-portrait-720.webp 720w, ${BASE}saad-portrait-900.webp 900w`}
-              sizes="(min-width: 768px) 16rem, 58vw"
-              width={900} height={976}
-              alt="Muhammad Saad Ranjha, black and white portrait"
-              fetchPriority="high"
-              className="hero-portrait hero-rise relative w-[min(58vw,14rem)] object-contain md:w-[16rem]"
-            />
+            <div className="portrait-ring hero-rise relative aspect-square w-[min(62vw,15rem)] md:w-[17rem]">
+              <div className="portrait-circle absolute inset-0 overflow-hidden rounded-full">
+                <img
+                  src={`${BASE}saad-portrait-720.webp`}
+                  srcSet={`${BASE}saad-portrait-480.webp 480w, ${BASE}saad-portrait-720.webp 720w, ${BASE}saad-portrait-900.webp 900w`}
+                  sizes="(min-width: 768px) 17rem, 62vw"
+                  width={900} height={1125}
+                  alt="Muhammad Saad Ranjha, black and white portrait"
+                  fetchPriority="high"
+                  className="hero-portrait absolute left-1/2 top-[4%] w-[86%] -translate-x-1/2 object-contain"
+                />
+              </div>
+            </div>
           </div>
 
           <div aria-hidden className="pointer-events-none absolute right-[6%] top-[42%] z-30 hidden items-start gap-2 lg:flex">
