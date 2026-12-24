@@ -349,7 +349,7 @@ function Projects() {
                 <ul className="mt-5 space-y-2 text-sm text-paper/85">
                   {p.points.map((pt) => <li key={pt} className="flex gap-2"><span aria-hidden className="text-lime">—</span>{pt}</li>)}
                 </ul>
-                <a href={p.href} target="_blank" rel="noreferrer" aria-label={`${p.cta} (opens in new tab)`}
+                <a href={p.href} {...(p.href.includes('respawnsaad-portfolio-v2') ? {} : { target: '_blank', rel: 'noreferrer' })} aria-label={p.href.includes('respawnsaad-portfolio-v2') ? p.cta : `${p.cta} (opens in new tab)`}
                   className="mt-auto inline-flex min-h-11 items-center gap-2 pt-5 font-semibold text-lime after:absolute after:inset-0">
                   {p.cta}
                   <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
