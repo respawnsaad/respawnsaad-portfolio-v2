@@ -1,0 +1,19 @@
+# Muhammad Saad Ranjha
+
+> Android App Developer in Rawalpindi, Pakistan. Builds complete Android apps with AI tools. Also IT Support and Gaming PC Specialist.
+
+## Proof
+- ChargeGuard battery-health Android app, listed on Codester: https://www.codester.com/items/68283/chargeguard-battery-health-android-app
+- 54 open-source AI agent skills on GitHub: https://github.com/respawnsaad/respawnsaad-skills
+- LinkedIn: https://www.linkedin.com/in/respawnsaad/
+- Portfolio: https://respawnsaad.github.io/respawnsaad-portfolio-v2/
+
+## Services
+- Android app development (complete APK, AI-assisted, human-checked)
+- Gaming PC setup, optimisation and honest buy / do-not-buy advice
+- IT support and troubleshooting (software, printer, basic Wi-Fi; networking is not claimed)
+- Short-form content and social media management (working level)
+
+## Contact
+- Email: respawnsaad@gmail.com
+- Location: Rawalpindi, Pakistan 46000. Remote work worldwide.
