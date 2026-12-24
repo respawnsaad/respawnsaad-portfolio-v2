@@ -32,16 +32,17 @@ function CursorLayer() {
     if (reducedMotion()) return
     const stage = stageRef.current
     if (!stage) return
-    let raf = 0; let visible = true; let last = 0
+    let raf = 0; let visible = true
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting }, { threshold: 0.05 })
     io.observe(stage)
+    let W = stage.clientWidth, H = stage.clientHeight
+    const ro = new ResizeObserver(() => { W = stage.clientWidth; H = stage.clientHeight })
+    ro.observe(stage)
     const start = performance.now()
     const tick = (t: number) => {
       raf = requestAnimationFrame(tick)
-      if (!visible || document.hidden || t - last < 33) return // ~30fps cap
-      last = t
+      if (!visible || document.hidden) return // full rAF rate (60fps+)
       const s = Math.max(0, (t - start) / 1000)
-      const W = stage.clientWidth, H = stage.clientHeight
       CURSORS.forEach((c, i) => {
         const el = refs.current[i]; if (!el) return
         const seg = 7 // seconds per waypoint leg, eased with dwell
@@ -49,16 +50,16 @@ function CursorLayer() {
         const lt = (s + i * 3.7) % total
         const idx = Math.floor(lt / seg)
         const frac = (lt % seg) / seg
-        const eased = frac < 0.65 ? (frac / 0.65) ** 2 * (3 - 2 * (frac / 0.65)) : 1 // move then pause
+        const u = Math.min(1, frac / 0.7); const eased = u * u * u * (u * (u * 6 - 15) + 10) // smootherstep, then dwell
         const [x1, y1] = c.path[idx]
         const [x2, y2] = c.path[(idx + 1) % c.path.length]
         const x = ((x1 + (x2 - x1) * eased) / 100) * W
-        const y = ((y1 + (y2 - y1) * eased) / 100) * H
+        const y = ((y1 + (y2 - y1) * eased) / 100) * H + Math.sin(s * 1.4 + i * 1.7) * 3 // gentle float
         el.style.transform = `translate3d(${x}px,${y}px,0)`
       })
     }
     raf = requestAnimationFrame(tick)
-    return () => { cancelAnimationFrame(raf); io.disconnect() }
+    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect() }
   }, [])
   return (
     <div ref={stageRef} aria-hidden className="pointer-events-none absolute inset-0 z-40">
@@ -151,7 +152,7 @@ function Navbar() {
     return () => removeEventListener('keydown', onKey)
   }, [open])
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink/90 backdrop-blur-md supports-[backdrop-filter]:bg-ink/80">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink/95">
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
         <a href="#top" className="flex min-h-11 items-center gap-2 font-display text-lg font-bold tracking-tight">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-lime font-mono text-sm font-bold text-black">SR</span>
@@ -194,8 +195,8 @@ function Hero() {
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-24 h-[30rem] w-[48rem] max-w-none -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(139,92,246,0.20),transparent)]" />
       <div aria-hidden className="pointer-events-none absolute -right-32 top-64 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,rgba(200,255,61,0.10),transparent)]" />
       <div className="relative mx-auto flex max-w-7xl flex-col px-5 md:px-8">
-        <div className="relative flex flex-col items-center justify-end pt-12">
-          <div aria-hidden className="outline-type pointer-events-none absolute left-1/2 top-8 z-0 -translate-x-1/2 select-none whitespace-nowrap font-display text-[13.5vw] font-bold leading-none tracking-tight xl:text-[12rem]">
+        <div className="relative flex flex-col items-center justify-end pt-6 md:pt-8">
+          <div aria-hidden className="outline-type pointer-events-none absolute left-1/2 top-8 z-0 -translate-x-1/2 select-none whitespace-nowrap font-display text-[11.5vw] font-bold leading-none tracking-tight xl:text-[10rem]">
             PORTFOLIO
           </div>
 
@@ -212,7 +213,7 @@ function Hero() {
           {/* selection frame around the portrait */}
           <div className="relative z-10">
             <div aria-hidden className="pointer-events-none absolute -inset-3 z-30 hidden rounded-lg border-2 border-violet sm:block">
-              <span className="absolute -top-7 left-0 whitespace-nowrap rounded bg-violet-deep px-2 py-0.5 font-mono text-[11px] font-semibold text-white">
+              <span className="absolute -top-3 left-3 whitespace-nowrap rounded bg-violet-deep px-2 py-0.5 font-mono text-[11px] font-semibold text-white">
                 Maya — saad-portrait.webp
               </span>
               <span className="absolute -bottom-7 right-0 whitespace-nowrap rounded bg-violet-deep px-2 py-0.5 font-mono text-[11px] font-semibold text-white">
@@ -225,11 +226,11 @@ function Hero() {
             <img
               src={`${BASE}saad-portrait-720.webp`}
               srcSet={`${BASE}saad-portrait-480.webp 480w, ${BASE}saad-portrait-720.webp 720w, ${BASE}saad-portrait-900.webp 900w`}
-              sizes="(min-width: 768px) 26rem, 78vw"
+              sizes="(min-width: 768px) 19rem, 62vw"
               width={900} height={1200}
               alt="Muhammad Saad Ranjha, black and white portrait"
               fetchPriority="high"
-              className="hero-rise relative w-[min(78vw,21rem)] object-contain md:w-[26rem]"
+              className="hero-rise relative w-[min(62vw,16rem)] object-contain md:w-[19rem]"
             />
           </div>
 
@@ -241,7 +242,7 @@ function Hero() {
           <CursorLayer />
         </div>
 
-        <div className="relative z-20 mt-4 pb-14 text-center">
+        <div className="relative z-20 mt-10 pb-12 text-center">
           <p className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-lime/40 bg-lime/10 px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-lime">
             <span aria-hidden className="h-2 w-2 rounded-full bg-lime" />
             Available for freelance &amp; IT roles

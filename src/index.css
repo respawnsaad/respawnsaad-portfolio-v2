@@ -32,15 +32,16 @@ body { background: #0a0a0a; color: #f5f5f0; font-family: Inter, system-ui, sans-
 }
 
 @keyframes marquee { to { transform: translateX(-50%); } }
-.animate-marquee { animation: marquee 28s linear infinite; will-change: transform; }
+.animate-marquee { animation: marquee 32s linear infinite; will-change: transform; backface-visibility: hidden; }
+.animate-marquee:hover { animation-play-state: paused; }
 
 /* Scroll reveal: content visible by default; JS adds .reveal-init then .is-in.
    No-JS / failed-JS / crawler never sees trapped opacity-0 content. */
-.reveal-init { opacity: 0; transform: translateY(28px); transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
+.reveal-init { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); will-change: opacity, transform; }
 .reveal-init.is-in { opacity: 1; transform: none; }
 
-@keyframes hero-rise { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
-.hero-rise { animation: hero-rise .9s cubic-bezier(.22,1,.36,1) both; }
+@keyframes hero-rise { from { transform: translateY(36px); } to { transform: none; } } /* transform-only: portrait never sits half-faded/muddy */
+.hero-rise { animation: hero-rise .8s cubic-bezier(.22,1,.36,1) both; will-change: transform; }
 
 @keyframes note-cycle { 0%,55% { opacity: 1; } 70%,92% { opacity: 0; } 100% { opacity: 1; } }
 .cursor-note { animation: note-cycle 9s ease-in-out infinite; }

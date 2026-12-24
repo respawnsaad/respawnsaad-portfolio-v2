@@ -30,7 +30,7 @@ export const PROJECTS: Project[] = [
     icon: MonitorSmartphone, tag: 'This site — design engineering', title: 'This Portfolio',
     d: 'The page you are reading: React 19, Vite, TypeScript and Tailwind v4, with a Figma-style simulated-cursor hero, outline typography and scroll reveals.',
     points: ['Simulated-cursor hero layer', 'Reduced-motion safe', 'Responsive, keyboard friendly'],
-    href: 'https://respawnsaad.github.io/respawnsaad-portfolio/', cta: 'Current live portfolio',
+    href: 'https://respawnsaad.github.io/respawnsaad-portfolio-v2/', cta: 'Current live portfolio',
     img: 'projects/portfolio.svg', imgAlt: 'Illustrative mockup of this portfolio hero with simulated cursors',
   },
 ]
